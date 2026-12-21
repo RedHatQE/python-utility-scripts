@@ -669,7 +669,7 @@ def get_unused_functions(
                 try:
                     if unused_func := future.result():
                         unused_functions.append(unused_func)
-                except Exception as exc:  # noqa: BLE001
+                except Exception as exc:  # ruff: ignore[catch-exception-or-base-exception]
                     processing_errors.append(f"{jobs[future]}: {exc}")
 
             if processing_errors:
