@@ -178,7 +178,7 @@ def _check_fixturenames_insert_pattern(fixture_name: str, file_path: str) -> boo
     item.fixturenames.insert(0, "fixture_name")
     """
     try:
-        with open(file_path) as f:
+        with open(file_path, encoding="utf-8") as f:
             content = f.read()
 
         tree = parse(source=content)
@@ -212,7 +212,7 @@ def _check_getfixturevalue_pattern(fixture_name: str, file_path: str) -> bool:
     - request.getfixturevalue("fixture_name")
     """
     try:
-        with open(file_path) as f:
+        with open(file_path, encoding="utf-8") as f:
             content = f.read()
 
         tree = parse(source=content)
@@ -249,7 +249,7 @@ def _is_usefixtures_context(file_path: str, line_number: str, fixture_name: str)
     Uses AST parsing to efficiently check the context instead of reading lines.
     """
     try:
-        with open(file_path) as f:
+        with open(file_path, encoding="utf-8") as f:
             content = f.read()
 
         # Parse the AST of the file
@@ -461,7 +461,7 @@ def process_file(py_file: str, func_ignore_prefix: list[str], file_ignore_list: 
         LOGGER.debug(f"Skipping file: {py_file}")
         return ""
 
-    with open(py_file) as fd:
+    with open(py_file, encoding="utf-8") as fd:
         tree = parse(source=fd.read())
 
     unused_messages: list[str] = []
@@ -669,7 +669,7 @@ def get_unused_functions(
                 try:
                     if unused_func := future.result():
                         unused_functions.append(unused_func)
-                except Exception as exc:  # noqa: BLE001
+                except Exception as exc:  # ruff: ignore[catch-exception-or-base-exception]
                     processing_errors.append(f"{jobs[future]}: {exc}")
 
             if processing_errors:

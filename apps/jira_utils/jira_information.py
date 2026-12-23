@@ -1136,7 +1136,7 @@ def get_jiras_from_python_files(issue_pattern: str, jira_url: str) -> dict[str, 
     jira_found: dict[str, set[str]] = {}
     for filename in all_python_files():
         file_content = []
-        with open(filename) as fd:
+        with open(filename, encoding="utf-8") as fd:
             file_content = fd.readlines()
         # if <skip-jira-utils-check> appears in a line, exclude that line from jira check
         if unique_jiras := get_jira_ids_from_file_content(
